@@ -1,74 +1,73 @@
-# panther369[README.md](https://github.com/user-attachments/files/25904102/README.md)
-# Panther369 - Betting Platform
+# React + TypeScript + Vite
 
-A complete betting platform with sports betting, casino games, and multi-level admin panel.
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-## Features
+Currently, two official plugins are available:
 
-- **Multi-Level Architecture**: Super Admin → Master/Agent → User
-- **Sports Betting**: Live odds from RapidAPI
-- **Casino Games**: Aviator, Rummy, Chicken and more
-- **Coin Wallet System**: Deposit/Withdraw with transaction history
-- **Competitor Scraping**: ZenRows integration with caching
-- **Responsive Design**: Dark theme with gold accents
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
 
-## Tech Stack
+## React Compiler
 
-- **Frontend**: React + TypeScript + Vite + Tailwind CSS
-- **Backend**: Node.js + Express
-- **Database**: MongoDB with Mongoose
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-## Project Structure
+## Expanding the ESLint configuration
 
-```
-panther369/
-├── backend/          # Node.js API
-│   ├── config/       # Database config
-│   ├── middleware/   # Auth & error handlers
-│   ├── models/       # Mongoose schemas
-│   ├── routes/       # API routes
-│   ├── services/     # Odds & scraper services
-│   └── server.js     # Entry point
-├── frontend/         # React app
-│   ├── src/
-│   │   ├── components/
-│   │   ├── context/
-│   │   ├── layouts/
-│   │   ├── pages/
-│   │   └── services/
-│   └── package.json
-└── README.md
-```
+If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
 
-## Quick Start
+```js
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
 
-### Backend Setup
+      // Remove tseslint.configs.recommended and replace with this
+      tseslint.configs.recommendedTypeChecked,
+      // Alternatively, use this for stricter rules
+      tseslint.configs.strictTypeChecked,
+      // Optionally, add this for stylistic rules
+      tseslint.configs.stylisticTypeChecked,
 
-```bash
-cd backend
-npm install
-# Update .env file with your credentials
-npm run dev
+      // Other configs...
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
 ```
 
-### Frontend Setup
+You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
 
-```bash
-cd frontend
-npm install
-npm run dev
+```js
+// eslint.config.js
+import reactX from 'eslint-plugin-react-x'
+import reactDom from 'eslint-plugin-react-dom'
+
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
+      // Enable lint rules for React
+      reactX.configs['recommended-typescript'],
+      // Enable lint rules for React DOM
+      reactDom.configs.recommended,
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
 ```
-
-## API Keys Required
-
-- **RapidAPI**: `f21042fcdbmsh2a0985059da344dp13c4bajsndfe58e149b47`
-- **ZenRows**: `3f2de558968d9938c3722b256f48b14bf7a22b71`
-
-## Default Admin Credentials
-
-- **Username**: superadmin
-- **Password**: Panther369@Admin
-
-## License
-
-ISC
